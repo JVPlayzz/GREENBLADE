@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GREENBLADE — Lawn & Snow Services</title>
+  <meta name="description" content="GREENBLADE — Reliable, affordable lawn mowing and snow shoveling in Sayreville. 20% off your first service." />
+  <style>
+    :root{
+      --green-1:#0b7a3a;
+      --green-2:#24904a;
+      --accent:#f0a02b;
+      --bg:#fbfbf7;
+      --text:#10331a;
+      --muted:#495b4a;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:960px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(0deg, #f7f9f6 0%, var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:20px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+    .site{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:0 8px 30px rgba(10,20,10,0.08);
+      overflow:hidden;
+      border:1px solid rgba(10,20,10,0.04);
+    }
+    header{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      padding:22px;
+      background:linear-gradient(90deg, rgba(11,122,58,0.06), rgba(36,144,74,0.02));
+    }
+    .logo{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo svg{width:64px;height:64px}
+    .brand{
+      font-weight:800;
+      color:var(--green-1);
+      font-size:20px;
+      letter-spacing:0.6px;
+    }
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+    }
+    main{padding:26px;}
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .hero-left{
+      max-width:620px;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      color:var(--green-1);
+    }
+    p.lead{
+      margin:0 0 12px 0;
+      color:#2b4a36;
+      font-weight:600;
+    }
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      border:0;
+      text-decoration:none;
+    }
+    .btn-green{background:var(--green-1);color:#fff}
+    .btn-outline{background:transparent;color:var(--green-1);border:2px solid var(--green-1)}
+    .btn-muted{background:#f3f6f3;color:var(--text)}
+    .hero-right{
+      min-width:220px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .promo{
+      background:linear-gradient(180deg,var(--green-2),var(--green-1));
+      color:#fff;
+      padding:14px 16px;
+      border-radius:10px;
+      text-align:center;
+      min-width:200px;
+    }
+    .promo .big{font-size:22px;font-weight:900}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:20px;
+    }
+    .card{
+      background:linear-gradient(180deg,#fff,#fcfff9);
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(10,20,10,0.04);
+      box-shadow:0 6px 18px rgba(10,20,10,0.03);
+    }
+    .card h3{margin:6px 0 8px 0;color:var(--green-1);font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+    .price{font-weight:800;color:#173f26;margin-top:8px}
+    .discounts{display:flex;flex-direction:column;gap:8px}
+    ul{margin:8px 0 0 18px}
+    .booking{
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      flex-direction:column;
+    }
+    label{font-size:13px;color:var(--muted)}
+    input,select,textarea{
+      padding:10px 12px;border-radius:8px;border:1px solid #dbe8db;background:#fff;
+      font-size:14px;color:var(--text);outline:none;
+    }
+    textarea{min-height:80px;resize:vertical}
+    .row{display:flex;gap:8px}
+    .row .flex{flex:1}
+    footer{
+      padding:18px 26px;background:#f2f6f2;border-top:1px solid rgba(10,20,10,0.03);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .contact{
+      font-weight:700;color:var(--green-1);
+    }
+    .secondary{font-size:13px;color:var(--muted)}
+    .print-only{display:none}
+    /* Responsive */
+    @media (max-width:820px){
+      .grid{grid-template-columns:repeat(1,1fr)}
+      .hero-right{align-items:flex-start}
+    }
+    /* Poster / print styles */
+    @media print{
+      body{padding:0}
+      .site{box-shadow:none;border-radius:0;border:0}
+      header,footer, .btn, .booking {display:none}
+      main{padding:18px}
+      .print-only{display:block}
+      h1{font-size:44px}
+      .promo{display:block;margin:18px 0;padding:18px}
+    }
+    .copy-btn{cursor:pointer;padding:6px 8px;border-radius:8px;border:1px dashed rgba(10,20,10,0.08);background:#fff;font-weight:700}
+    .success{color:var(--green-1);font-weight:700;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="site" id="site">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- Simple SVG logo (no external image) -->
+        <svg viewBox="0 0 64 64" role="img" aria-label="GreenBlade logo">
+          <g fill="none" stroke="none" transform="translate(6,6)">
+            <rect width="52" height="52" rx="10" fill="none"/>
+            <path d="M6 36 L46 36 L46 28 L6 28 Z" fill="#133e27"/>
+            <path d="M8 26 L26 10 L32 14 L14 30 Z" fill="#248d48"/>
+            <circle cx="10" cy="36" r="3" fill="#0b7a3a"/>
+            <circle cx="42" cy="36" r="3" fill="#0b7a3a"/>
+          </g>
+        </svg>
+      </div>
+      <div style="flex:1">
+        <div class="brand">GREENBLADE</div>
+        <div class="tag">Lawn & Snow Services — Reliable • Affordable • Fast</div>
+      </div>
+      <div style="text-align:right">
+        <div class="contact" id="phone">REPLACE_WITH_YOUR_PHONE</div>
+        <div class="secondary" id="email">REPLACE_WITH_YOUR_CITY</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <h1 id="hero-title">Local lawn mowing & snow shoveling — done right</h1>
+          <p class="lead">Summer mowing. Winter shoveling. No fuss. No hidden fees. 20% OFF your first service in REPLACE_WITH_YOUR_CITY.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-green" href="#booking" id="bookNow">Book Now</a>
+            <button class="btn btn-outline" id="printPoster">Print Poster</button>
+            <button class="btn btn-muted" id="copyPhone">Copy Phone</button>
+          </div>
+        </div>
+
+        <div class="hero-right" role="region" aria-label="Promo">
+          <div class="promo" role="note">
+            <div style="font-size:13px">SPECIAL</div>
+            <div class="big">20% OFF</div>
+            <div style="font-size:13px">your first service</div>
+          </div>
+          <div class="secondary" style="text-align:right;margin-top:6px">Owned & operated by Jake Voto — local kid-run business</div>
+        </div>
+      </section>
+
+      <section style="margin-top:20px">
+        <div class="grid" role="list">
+          <div class="card">
+            <h3>Lawn Services</h3>
+            <div class="muted">Spring • Summer • Fall</div>
+            <ul>
+              <li>Lawn mowing</li>
+              <li>Edging & trimming</li>
+              <li>Leaf cleanup</li>
+              <li>Weed pulling</li>
+              <li>Mulch spreading</li>
+            </ul>
+            <div class="price">Small $15–$20 • Medium $25–$35 • Large $40–$50</div>
+          </div>
+
+          <div class="card">
+            <h3>Snow Services</h3>
+            <div class="muted">Winter • Storm Packages</div>
+            <ul>
+              <li>Driveway shoveling</li>
+              <li>Sidewalk & porch clearing</li>
+              <li>Salt spreading</li>
+              <li>Storm Package — 2 visits during heavy snow</li>
+            </ul>
+            <div class="price">Driveway $10–$15 • Driveway+Sidewalk $20 • Full $25–$30</div>
+          </div>
+
+          <div class="card">
+            <h3>Deals & Loyalty</h3>
+            <div class="muted">Save more with repeat bookings</div>
+            <div class="discounts">
+              <div>• <strong>20% OFF</strong> your first service</div>
+              <div>• $5 OFF when a neighbor books same day</div>
+              <div>• Loyalty: Every 5 cuts → <strong>$10 OFF</strong></div>
+              <div>• Winter bundle: Buy 3 shovels → 4th FREE</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="booking" style="margin-top:22px">
+        <h2 style="margin:0 0 10px 0;color:var(--green-1)">Book a Service</h2>
+        <p class="muted" style="margin:0 0 10px 0">Fill this out and it opens an email to send your request. I also save a copy locally so u can see it later.</p>
+
+        <form id="bookForm" class="booking" onsubmit="return submitForm(event)">
+          <div class="row">
+            <div class="flex">
+              <label for="name">Name</label>
+              <input id="name" required placeholder="Your name" />
+            </div>
+            <div class="flex">
+              <label for="phone">Phone</label>
+              <input id="phoneInput" required placeholder="(###) ###-####" />
+            </div>
+          </div>
+
+          <label for="address">Address</label>
+          <input id="address" placeholder="Street address, city" required />
+
+          <div class="row">
+            <div class="flex">
+              <label for="service">Service</label>
+              <select id="service">
+                <option>Lawn mowing</option>
+                <option>Edging & trimming</option>
+                <option>Leaf cleanup</option>
+                <option>Driveway shoveling</option>
+                <option>Driveway + sidewalk shoveling</option>
+                <option>Storm package</option>
+              </select>
+            </div>
+            <div class="flex">
+              <label for="date">Date (preferred)</label>
+              <input id="date" type="date" />
+            </div>
+          </div>
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Gates, pets, special instructions..."></textarea>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn btn-green" type="submit">Send Booking</button>
+            <div id="formMsg" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <div>
+        <div class="brand">GREENBLADE</div>
+        <div class="secondary">Reliable • Affordable • Fast — Serving Sayreville</div>
+      </div>
+      <div style="text-align:right">
+        <div class="contact" id="footerPhone">Sayreville</div>
+        <div class="secondary" id="footerCity">Sayreville</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /********** Quick edits: replace these values with your real info **********/
+    const CONTACT_PHONE = "(908) 565-6838"; // e.g. (555) 555-5555
+    const CONTACT_CITY  = "Sayreville";  // e.g. Springfield
+    const OWNER_NAME    = "Jake Voto";               // your real name (filled)
+    const CONTACT_EMAIL = "jakevoto10@gmail.com"; // optional: add an email if u want mailto booking to work
+    /***********************************************************************/
+
+    // inject contact into header/footer and meta
+    document.getElementById('Phone').textContent = CONTACT_PHONE;
+    document.getElementById('footerPhone').textContent = CONTACT_PHONE;
+    document.getElementById('email').textContent = CONTACT_CITY;
+    document.getElementById('footerCity').textContent = CONTACT_CITY;
+
+    // copy phone button
+    document.getElementById('copyPhone').addEventListener('click', () => {
+      if(!CONTACT_PHONE || CONTACT_PHONE.startsWith("REPLACE")){
+        alert("Change CONTACT_PHONE in the top of the file first.");
+        return;
+      }
+      navigator.clipboard?.writeText(CONTACT_PHONE)
+        .then(()=> alert("Phone copied: " + CONTACT_PHONE))
+        .catch(()=> alert("Copy failed. Phone: " + CONTACT_PHONE));
+    });
+
+    // print poster
+    document.getElementById('printPoster').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Book Now -> scroll to booking
+    document.getElementById('bookNow').addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Booking form handler
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if(!name || !phone || !address){
+        showMsg("Please fill name, phone & address", true);
+        return false;
+      }
+
+      // save to localStorage (so u have local copy)
+      const bookings = JSON.parse(localStorage.getItem('greenblade_bookings')||'[]');
+      bookings.push({id:Date.now(), name, phone, address, service, date, notes});
+      localStorage.setItem('greenblade_bookings', JSON.stringify(bookings));
+
+      // open mailto (only if CONTACT_EMAIL is set)
+      const to = CONTACT_EMAIL || "";
+      const subject = encodeURIComponent('GREENBLADE booking - ' + name + ' - ' + service);
+      const bodyLines = [
+        "Name: " + name,
+        "Phone: " + phone,
+        "Address: " + address,
+        "Service: " + service,
+        "Preferred Date: " + (date || "N/A"),
+        "Notes: " + (notes || "None"),
+      ];
+      const body = encodeURIComponent(bodyLines.join("\\n"));
+
+      if(to){
+        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      } else {
+        showMsg("Booking saved locally. Add an email in the top of the file to auto-open email client.", false);
+      }
+
+      showMsg("Booking saved — thanks, " + Jake + "!", false);
+      document.getElementById('bookForm').reset();
+      return false;
+    }
+
+    function showMsg(msg, isError){
+      const el = document.getElementById('formMsg');
+      el.textContent = msg;
+      el.className = isError ? '' : 'success';
+      setTimeout(()=>{ el.textContent=''; el.className=''; }, 5000);
+    }
+  </script>
+</body>
+</html>
